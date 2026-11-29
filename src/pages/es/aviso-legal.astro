@@ -9,8 +9,8 @@ const lang = 'es';
 const upd = displayDate(LAST_UPDATED, LANG_TAGS[lang]);
 ---
 <PageLayout title="Aviso legal: editor de las calculadoras de la green card" description="Aviso legal de Green Card Waits: editor, alojamiento, lo que hace y lo que no hace el sitio, sin relación con USCIS ni con el Departamento de Estado, y sin asesoría legal." lang={lang} noindex={true} breadcrumbs={[{ label: 'Aviso legal' }]} showAuthor={false}>
+  <h1 slot="bandeau" class="text-3xl font-bold md:text-4xl">Aviso legal</h1>
   <div class="prose prose-slate max-w-none">
-    <h1>Aviso legal</h1>
     <h2>Editor</h2>
     <LegalIdentity lang={lang} />
     <p>Director de la publicación: {AUTHOR_NAME}. Contacto: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>

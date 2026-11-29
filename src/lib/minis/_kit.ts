@@ -13,4 +13,4 @@ export const f = (l: Lang) => ({
   cell: (c: string) => (c === 'C' ? tx(l, 'Current', 'Al día') : c === 'U' ? tx(l, 'Unavailable', 'No disponible') : displayDate(c, LANG_TAGS[l])),
 });
 export const iso = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);
-export const months = (l: Lang, m: number) => (Number.isFinite(m) ? tx(l, `${formatNumber(Math.round(m), 0, l)} months`, `${formatNumber(Math.round(m), 0, l)} meses`) : tx(l, 'beyond the history', 'más allá de la historia'));
+export const months = (l: Lang, m: number) => (Number.isFinite(m) ? (Math.round(m) === 1 ? tx(l, '1 month', '1 mes') : tx(l, `${formatNumber(Math.round(m), 0, l)} months`, `${formatNumber(Math.round(m), 0, l)} meses`)) : tx(l, 'beyond the history', 'más allá de la historia'));

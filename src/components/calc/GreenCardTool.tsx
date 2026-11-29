@@ -117,9 +117,10 @@ export default function GreenCardTool({ lang = 'en', cat: c0 = 'F2B', country: k
           <Steps lang={lang} steps={steps} />
           <Actions lang={lang} ics={ics} text={() => `${label}: ${value}. ${sub}`} />
           {feesHref && <p className="mt-3 text-sm"><a className="font-medium text-accent-700 underline" href={feesHref}>{tx(lang, 'Fee details, line by line', 'Detalle de las tarifas')}</a></p>}
-          <Disclaimer lang={lang} methodHref={methodHref} />
         </div>
       </div>
+      {/* Avertissement sous les deux colonnes, sur toute la largeur : dans la colonne du résultat il faisait un long texte de 398 px à côté d'un vide. */}
+      <div className="px-4 pb-4 sm:px-6 sm:pb-5"><Disclaimer lang={lang} methodHref={methodHref} /></div>
     </div>
   );
 }

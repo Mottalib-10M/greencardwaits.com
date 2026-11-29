@@ -17,8 +17,8 @@ export const fm = (l: L) => ({
 export function span(l: L, months: number): string {
   const m = Math.max(0, Math.round(months));
   const y = Math.floor(m / 12), r = m % 12;
-  const Y = (n: number) => tx(l, `${n} year${n > 1 ? 's' : ''}`, `${n} año${n > 1 ? 's' : ''}`);
-  const M = (n: number) => tx(l, `${n} month${n > 1 ? 's' : ''}`, `${n} mes${n > 1 ? 'es' : ''}`);
+  const Y = (n: number) => tx(l, `${n} year${n !== 1 ? 's' : ''}`, `${n} año${n !== 1 ? 's' : ''}`);
+  const M = (n: number) => tx(l, `${n} month${n !== 1 ? 's' : ''}`, `${n} mes${n !== 1 ? 'es' : ''}`);
   if (!y) return M(r || 0);
   if (!r) return Y(y);
   return tx(l, `${Y(y)} ${M(r)}`, `${Y(y)} y ${M(r)}`);
@@ -33,7 +33,7 @@ export function Rows({ rows, caption }: { rows: Row[]; caption?: string }) {
         {rows.map((r, i) => (
           <tr key={i} className={`${r.sep ? 'border-t-2 border-navy-800' : 'border-t border-navy-200'} ${r.strong ? 'font-semibold text-navy-900' : r.muted ? 'text-navy-600' : 'text-navy-800'}`}>
             <th scope="row" className="py-1.5 pr-3 text-left font-normal">{r.label}</th>
-            <td className="py-1.5 pl-2 text-right [overflow-wrap:anywhere]">{r.value}</td>
+            <td className="py-1.5 pl-2 text-right [overflow-wrap:break-word]">{r.value}</td>
           </tr>
         ))}
       </tbody>
@@ -104,7 +104,7 @@ export function Head({ label, value, sub }: { label: string; value: string; sub?
 /** Avertissement court sous chaque simulateur (étude §4). */
 export function Disclaimer({ lang, methodHref }: { lang: L; methodHref?: string }) {
   return (
-    <p className="mt-3 text-xs text-navy-600">
+    <p className="text-xs text-navy-600">
       {tx(lang, 'Estimate from public data, not legal advice. Your case may differ (cross-chargeability, CSPA, waivers). For advice, see a licensed immigration attorney or a DOJ-accredited representative. Not affiliated with USCIS or the Department of State. ', 'Estimación con datos públicos: no sustituye la asesoría legal. Su caso puede ser distinto (país de cargo del cónyuge, CSPA, perdones). Para su caso, consulte a un abogado de inmigración con licencia o a un representante acreditado por el Departamento de Justicia. Sin relación con USCIS ni con el Departamento de Estado. ')}
       {methodHref && <a className="underline" href={methodHref}>{tx(lang, 'Method and past error', 'Método y error pasado')}</a>}
     </p>
@@ -124,6 +124,6 @@ export function DateField({ id, label, value, onChange, min = '1975-01-01', max 
 }
 
 export const box = 'mt-6 rounded-xl border border-accent-200 bg-accent-50/50 p-4 sm:p-5 lg:mt-0 lg:sticky lg:top-20';
-export const frame = 'rechner not-prose overflow-hidden rounded-xl border border-navy-200 bg-white';
+export const frame = 'rechner not-prose overflow-clip rounded-xl border border-navy-200 bg-white';
 export const layout = 'p-4 sm:p-6 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-start lg:gap-6';
 export const isIso = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);

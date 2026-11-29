@@ -42,9 +42,10 @@ export default function CspaTool({ lang = 'en', methodHref }: { lang?: L; method
           <Rows rows={rows} />
           <Steps lang={lang} steps={steps} />
           <Actions lang={lang} text={() => (r ? `CSPA: ${yrs(r.cspaDays)}` : '')} />
-          <Disclaimer lang={lang} methodHref={methodHref} />
         </div>
       </div>
+      {/* Avertissement sous les deux colonnes, sur toute la largeur : dans la colonne du résultat il faisait un long texte de 398 px à côté d'un vide. */}
+      <div className="px-4 pb-4 sm:px-6 sm:pb-5"><Disclaimer lang={lang} methodHref={methodHref} /></div>
     </div>
   );
 }

@@ -28,8 +28,8 @@ const sources: SourceKey[] = ['vbIndex', 'vbMirror', 'aosCharts', 'g1055', 'g105
 const jsonLd = [articleSchema({ title, description, path, lang }), webPageSchema({ name: title, description, path, lang }), breadcrumbSchema([{ name: T('Home', 'Inicio'), path: route('home', lang) }, { name: T('Method', 'Método'), path }])];
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={jsonLd} sources={sources.map((k) => ({ name: P.sources[k].label[lang], url: P.sources[k].url }))} breadcrumbs={[{ label: T('Method and past error', 'Método y error pasado') }]} dateEnHaut>
+  <h1 slot="bandeau" class="text-3xl font-bold md:text-4xl">{T('Method and past error', 'Método y error pasado')}</h1>
   <article class="prose prose-slate max-w-none">
-    <h1>{T('Method and past error', 'Método y error pasado')}</h1>
     {es ? (
       <Fragment>
         <p>Cada cifra del sitio sale de tres fuentes públicas, leídas por programas que se pueden volver a ejecutar, y cada pronóstico se califica contra lo que pasó de verdad. Esta página explica las tres cosas y publica el resultado completo, incluso donde nos va mal.</p>

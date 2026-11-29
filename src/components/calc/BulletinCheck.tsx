@@ -46,9 +46,10 @@ export default function BulletinCheck({ lang = 'en', month: m0, pick = false, ca
         <div aria-live="polite" data-resultat className={box}>
           <Head label={tx(lang, `In the ${f.month(month)} bulletin`, `En el boletín de ${f.month(month)}`)} value={!out ? '–' : out.fad.cur ? tx(lang, 'Current', 'Al día') : tx(lang, 'Not current', 'No al día')} sub={CAT_LABEL[lang][cat]} />
           <Rows rows={rows} />
-          <Disclaimer lang={lang} methodHref={methodHref} />
         </div>
       </div>
+      {/* Avertissement sous les deux colonnes, sur toute la largeur : dans la colonne du résultat il faisait un long texte de 398 px à côté d'un vide. */}
+      <div className="px-4 pb-4 sm:px-6 sm:pb-5"><Disclaimer lang={lang} methodHref={methodHref} /></div>
     </div>
   );
 }

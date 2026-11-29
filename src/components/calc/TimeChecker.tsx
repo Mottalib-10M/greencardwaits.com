@@ -58,9 +58,10 @@ export default function TimeChecker({ lang = 'en', kind: k0 = 'n400', office: o0
           <Steps lang={lang} steps={steps} />
           <Actions lang={lang} text={() => `${k.label[lang]}, ${placeName}: ${value}`} />
           <p className="mt-3 text-xs text-navy-600">{tx(lang, 'Processing-time data: ImmigrationTimes.org (CC BY 4.0), from USCIS; selected and reformatted. Check your own case on egov.uscis.gov.', 'Datos de tiempos: ImmigrationTimes.org (CC BY 4.0), a partir de USCIS; seleccionados y reformateados. Verifique su caso en egov.uscis.gov.')}</p>
-          <Disclaimer lang={lang} methodHref={methodHref} />
         </div>
       </div>
+      {/* Avertissement sous les deux colonnes, sur toute la largeur : dans la colonne du résultat il faisait un long texte de 398 px à côté d'un vide. */}
+      <div className="px-4 pb-4 sm:px-6 sm:pb-5"><Disclaimer lang={lang} methodHref={methodHref} /></div>
     </div>
   );
 }

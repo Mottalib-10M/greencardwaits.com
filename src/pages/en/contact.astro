@@ -9,8 +9,8 @@ const lang = 'en';
 const upd = displayDate(LAST_UPDATED, LANG_TAGS[lang]);
 ---
 <PageLayout title="Contact Green Card Waits: Report a Wrong Date or Fee" description="Write to Green Card Waits if a Visa Bulletin cutoff, a USCIS processing time or a 2026 fee looks wrong, or if you would like to embed the green card calculator." lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Contact', description: 'Report an error or ask to embed the calculator.', path: route('contact', lang), lang })]} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <h1 slot="bandeau" class="text-3xl font-bold md:text-4xl">Contact</h1>
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We read every message and usually answer within a week, in English or Spanish.</p>
     <h2>A number looks wrong</h2>
     <p>Tell us the page, the category and country, and the official figure you see. Please do not send receipt numbers, A-numbers, names or copies of notices: we do not need them. If the mistake is ours, we fix the data, add the case to the automated tests and note the correction.</p>

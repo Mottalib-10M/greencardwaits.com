@@ -9,8 +9,8 @@ const lang = 'es';
 const upd = displayDate(LAST_UPDATED, LANG_TAGS[lang]);
 ---
 <PageLayout title="Contacto de Green Card Waits: avise de una fecha o tarifa" description="Escriba a Green Card Waits si una fecha del Visa Bulletin, un tiempo de USCIS o una tarifa de 2026 no coincide, o si quiere insertar la calculadora en su sitio web." lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Contacto', description: 'Avise de un error o pida insertar la calculadora.', path: route('contact', lang), lang })]} breadcrumbs={[{ label: 'Contacto' }]} showAuthor={false}>
+  <h1 slot="bandeau" class="text-3xl font-bold md:text-4xl">Contacto</h1>
   <div class="prose prose-slate max-w-none">
-    <h1>Contacto</h1>
     <p>Correo: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Respondemos en español o en inglés, normalmente en una semana.</p>
     <h2>Una cifra no coincide</h2>
     <p>Díganos la página, la categoría y el país, y la cifra oficial que ve. No mande números de recibo, número A, nombres ni copias de avisos: no los necesitamos. Si el error es nuestro, lo corregimos y lo agregamos a las pruebas automáticas.</p>

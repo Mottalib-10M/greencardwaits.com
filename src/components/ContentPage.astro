@@ -14,13 +14,16 @@ import { label } from '../i18n/nav';
 import { t } from '../i18n/ui';
 import { pageById } from '../lib/guides';
 import { helpers } from '../lib/helpers';
+import { singulier } from '../lib/text';
 import { P } from '../lib/params';
 import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
 import { AUTHOR_NAME, YEAR } from '../data/site-config';
 import type { PageDef } from '../lib/guide-types';
 interface Props { page: PageDef; lang: Locale }
 const { page, lang } = Astro.props;
-const x = page[lang]!;
+// Textes tirés des données : « 1 months » → « 1 month » partout dans la page (titre et description non touchés).
+const x0 = page[lang]!;
+const x = { ...x0, intro: singulier(x0.intro), resume: singulier(x0.resume), faqs: x0.faqs.map((f) => ({ ...f, a: singulier(f.a) })), body: (hh: Parameters<typeof x0.body>[0]) => singulier(x0.body(hh)) };
 const ui = t(lang);
 const path = route(page.id, lang);
 const parts = x.body(helpers(lang)).split(/<!--mini:([A-Za-z0-9_]+)-->/);
@@ -38,17 +41,17 @@ const miniTarget: Record<string, string> = { cspaQuick: 'cspa-age-out-calculator
 const mh = (k: string) => (miniTarget[k] && hasRoute(miniTarget[k], lang) ? route(miniTarget[k], lang) : miniHref);
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} related={related} sources={sources} breadcrumbs={crumbs} dateEnHaut={!page.tool && !page.mini}>
+  <Fragment slot="bandeau">
+    <header>
+    <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{x.h1}</h1>
+    <p class="mt-2 text-lg text-navy-700">{x.intro}</p>
+    <p class="mt-2 text-sm text-navy-600">{ui.reviewedBy} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a> · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
+  </header>
+    {page.tool && <div data-outil class="mt-4"><ToolSwitch tool={page.tool} lang={lang} methodHref={methodHref} feesHref={feesHref} /></div>}
+  </Fragment>
   <article>
-    <header class="mb-5">
-      <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{x.h1}</h1>
-      <p class="mt-2 text-lg text-navy-700">{x.intro}</p>
-      <p class="mt-2 text-sm text-navy-600">{ui.reviewedBy} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a> · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
-    </header>
     {page.tool ? (
-      <>
-        <div data-outil><ToolSwitch tool={page.tool} lang={lang} methodHref={methodHref} feesHref={feesHref} /></div>
-        <Clamp text={x.resume} lang={lang} id={`clamp-${page.id}`} class="mt-6" />
-      </>
+      <Clamp text={x.resume} lang={lang} id={`clamp-${page.id}`} />
     ) : (
       <>
         {/* Année des règles visible près du simulateur (RECETTE §8.4) : la date du haut, qui la portait, n'y est plus. */}

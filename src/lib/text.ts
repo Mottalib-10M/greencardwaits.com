@@ -13,3 +13,9 @@ export function cellText(v: string, lang: Locale): string {
   return displayDate(v, LANG_TAGS[lang]);
 }
 
+
+/** « 1 months » → « 1 month » (check-rendu 11) : les textes tirés des données écrivent « ${n} months » et n vaut parfois 1.
+ *  Ne touche ni « 21 months » ni « 1.5 months ». Textes servis en HTML statique seulement (jamais un îlot React). */
+const SING: Record<string, string> = { months: 'month', years: 'year', days: 'day', weeks: 'week', meses: 'mes', 'años': 'año', 'días': 'día', semanas: 'semana' };
+export const singulier = (s: string): string =>
+  s.replace(/(?<![\d.,])1([\u00a0 ])(months|years|days|weeks|meses|años|días|semanas)(?![\p{L}])/gu, (_m, sp: string, w: string) => `1${sp}${SING[w]}`);

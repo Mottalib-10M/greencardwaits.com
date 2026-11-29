@@ -9,8 +9,8 @@ const lang = 'en';
 const upd = displayDate(LAST_UPDATED, LANG_TAGS[lang]);
 ---
 <PageLayout title="Legal Notice: Publisher of the Green Card Calculators" description="Legal notice of Green Card Waits: publisher, host, what the site does and does not do, no affiliation with USCIS or the State Department, and no legal advice." lang={lang} noindex={true} breadcrumbs={[{ label: 'Legal notice' }]} showAuthor={false}>
+  <h1 slot="bandeau" class="text-3xl font-bold md:text-4xl">Legal notice</h1>
   <div class="prose prose-slate max-w-none">
-    <h1>Legal notice</h1>
     <h2>Publisher</h2>
     <LegalIdentity lang={lang} />
     <p>Publication director: {AUTHOR_NAME}. Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
