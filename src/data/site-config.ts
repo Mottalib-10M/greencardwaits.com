@@ -10,7 +10,10 @@ export const CURRENCY = 'USD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-10-13';
+/** Date du dernier commit qui touche le contenu, écrite par scripts/date-maj.mjs (prebuild, MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
+/** Mise en ligne du site : ne bouge pas. */
+export const DATE_PUBLISHED = '2026-10-13';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Publisher of Visa Bulletin data, green card wait forecasts, USCIS processing times and 2026 filing fees", "es": "Editor de datos del Boletín de Visas, pronósticos de espera de la green card, tiempos de USCIS y tarifas de 2026"};
 export const AUTHOR_DESC: Record<string, string> = {

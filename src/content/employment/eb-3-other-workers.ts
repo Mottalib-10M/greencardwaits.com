@@ -31,7 +31,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "EW", "country": "ROW"},
   data: {"cat": "EW", "country": "ROW"},
   related: ["eb-3", "eb-3-philippines", "i-140-processing-time", "employment-green-card-cost"],
-  sources: ["vbIndex", "vbMirror", "vbOct2026", "aosCharts", "visaPriority", "i140Form", "itData"],
+  sources: ["vbIndex", "vbOct2026", "aosCharts", "visaPriority", "i140Form", "itData"],
   en: {
     path: "employment/eb-3/other-workers",
     nav: 'EB-3 Other Workers', card: 'Unskilled EB-3 jobs: a row capped at 10,000 a year, trimmed by NACARA, and running years behind skilled EB-3.',

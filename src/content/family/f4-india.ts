@@ -36,7 +36,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "F4", "country": "IN"},
   data: {"cat": "F4", "country": "IN"},
   related: ["f4", "country-india", "f4-philippines", "guide-chargeability", "consular-processing-cost"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority", "i130Form"],
+  sources: ["vbIndex", "aosCharts", "visaPriority", "i130Form"],
   en: {
     path: "family/f4/india",
     nav: 'F4 India', card: 'Brothers and sisters of U.S. citizens born in India: a line split from the world in 2016 and still slow.',

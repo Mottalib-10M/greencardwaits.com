@@ -26,7 +26,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "EB2", "country": "ROW"},
   data: {"cat": "EB2", "country": "ROW"},
   related: ["eb-2-india", "eb-2-china", "i-140-processing-time", "guide-eb2-to-eb3", "guide-portability"],
-  sources: ["vbIndex", "vbMirror", "vbOct2026", "aosCharts", "visaPriority", "i140Form", "itData", "cfr204_5"],
+  sources: ["vbIndex", "vbOct2026", "aosCharts", "visaPriority", "i140Form", "itData", "cfr204_5"],
   en: {
     path: "employment/eb-2",
     nav: 'EB-2 advanced degree', card: 'Second preference: the rest-of-world cutoff after the October 2026 reset, NIW timing and the India and China lines.',

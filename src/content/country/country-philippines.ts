@@ -29,7 +29,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "F2B", "country": "PH"},
   data: {"countryAll": "PH"},
   related: ["f3-philippines", "f1-philippines", "f4-philippines", "eb-3-philippines", "guide-chargeability"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority", "ina203"],
+  sources: ["vbIndex", "aosCharts", "visaPriority", "ina203"],
   en: {
     path: "country/philippines",
     nav: 'Philippines', card: 'Every Visa Bulletin category for people born in the Philippines, against the worldwide dates.',

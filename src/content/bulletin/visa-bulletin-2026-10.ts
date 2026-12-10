@@ -23,7 +23,7 @@ export default definePage({
   tool: {"kind": "bulletin", "month": "2026-10", "cat": "EB2", "country": "IN"},
   data: {"month": "2026-10"},
   related: ["visa-bulletin", "visa-bulletin-history", "visa-bulletin-predictions", "eb-2", "guide-bulletin-release"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority", "vbOct2026"],
+  sources: ["vbIndex", "aosCharts", "visaPriority", "vbOct2026"],
   en: {
     path: "visa-bulletin/2026-10",
     nav: 'October 2026', card: 'Fiscal year 2027 opens: EB-2 worldwide retrogresses, India reopens, Mexico and the Philippines move up.',

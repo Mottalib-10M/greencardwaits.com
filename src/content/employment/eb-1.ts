@@ -30,7 +30,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "EB1", "country": "ROW"},
   data: {"cat": "EB1", "country": "ROW"},
   related: ["eb-1-india", "eb-1-china", "i-140-processing-time", "employment-green-card-cost", "guide-portability"],
-  sources: ["vbIndex", "vbMirror", "vbOct2026", "aosCharts", "visaPriority", "i140Form", "itData", "uscisReport", "g1055"],
+  sources: ["vbIndex", "vbOct2026", "aosCharts", "visaPriority", "i140Form", "itData", "uscisReport", "g1055"],
   en: {
     path: "employment/eb-1",
     nav: 'EB-1 priority workers', card: 'First preference: the rest-of-world cutoff, the India and China lines, and where EB-1 time is really spent.',

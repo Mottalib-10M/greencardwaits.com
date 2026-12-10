@@ -23,7 +23,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "EB3", "country": "CN"},
   data: {"cat": "EB3", "country": "CN"},
   related: ["eb-3", "country-china", "eb-2-china", "guide-eb2-to-eb3", "i-485-employment-processing-time"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority", "i140Form"],
+  sources: ["vbIndex", "aosCharts", "visaPriority", "i140Form"],
   en: {
     path: "employment/eb-3/china",
     nav: 'EB-3 China', card: 'Skilled workers born in mainland China: a filing date that leapt in October 2026 and a row that often outruns EB-2 China.',

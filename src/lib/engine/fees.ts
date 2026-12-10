@@ -1,6 +1,6 @@
 /**
  * Frais d'un parcours de carte verte ou de naturalisation, ligne par ligne, d'après le barème G-1055 d'USCIS
- * (édition 10/26/26) et les frais de visa du Département d'État. Tous les montants viennent de params-2026.json.
+ * (édition 11/30/26) et les frais de visa du Département d'État. Tous les montants viennent de params-2026.json.
  * Ce qui n'est jamais compté parce que personne ne le fixe : l'examen médical chez le médecin agréé, les traductions,
  * les photos, l'avocat.
  */
@@ -27,6 +27,8 @@ export interface FeeInput {
   smallEmployer: boolean;
   /** Personnes qui passent l'entretien consulaire (procédure consulaire). */
   consularApplicants: number;
+  /** EB-5 : l'investisseur dépose un I-526E (centre régional), pas d'I-140. */
+  investor?: boolean;
 }
 
 export const DEFAULT_FEES: FeeInput = { path: 'marriage', online: false, extraAdults: 0, kidsUnder14: 0, ead: true, advanceParole: true, reducedN400: false, smallEmployer: false, consularApplicants: 1 };
@@ -55,6 +57,15 @@ function i140(x: FeeInput): FeeLine[] {
   ];
 }
 
+/** Pétition du parcours emploi : I-140, ou I-526E plus le fonds d'intégrité pour un investisseur EB-5. */
+function petition(x: FeeInput): FeeLine[] {
+  if (!x.investor) return i140(x);
+  return [
+    { form: 'I-526E', label: L('Regional center investor petition (includes the EB-5 Technology Fee)', 'Petición de inversionista de centro regional (incluye la EB-5 Technology Fee)'), amount: F.i526e.amount, payer: 'uscis', count: 1 },
+    { form: 'I-526E', label: L('EB-5 Integrity Fund petition fee', 'Tarifa del EB-5 Integrity Fund'), amount: F.i526e.integrity, payer: 'uscis', count: 1 },
+  ];
+}
+
 /** Lignes de frais d'un parcours. */
 export function feeLines(x: FeeInput): FeeLine[] {
   const n = Math.max(1, Math.floor(x.consularApplicants));
@@ -69,10 +80,10 @@ export function feeLines(x: FeeInput): FeeLine[] {
         { form: 'USCIS', label: L('USCIS Immigrant Fee (card production, paid before travel)', 'USCIS Immigrant Fee (producción de la tarjeta, antes de viajar)'), amount: F.immigrantFee.amount, payer: 'uscis', count: n },
       ];
     case 'employment':
-      return [...i140(x), ...i485Lines(x).filter((l) => l.form !== 'I-864')];
+      return [...petition(x), ...i485Lines(x).filter((l) => l.form !== 'I-864')];
     case 'employment-consular':
       return [
-        ...i140(x),
+        ...petition(x),
         { form: 'DS-260', label: L('Immigrant visa application, employment-based (State Department)', 'Solicitud de visa de inmigrante, empleo (Departamento de Estado)'), amount: F.dosImmigrantEmployment.amount, payer: 'dos', count: n },
         { form: 'USCIS', label: L('USCIS Immigrant Fee (card production, paid before travel)', 'USCIS Immigrant Fee (producción de la tarjeta, antes de viajar)'), amount: F.immigrantFee.amount, payer: 'uscis', count: n },
       ];

@@ -17,7 +17,7 @@ export default definePage({
   tool: {"kind": "bulletin", "month": "2015-10", "pick": true, "cat": "EB2", "country": "IN"},
   data: {"special": "history"},
   related: ["visa-bulletin", "guide-retrogression", "visa-bulletin-predictions", "guide-final-action-vs-dates-for-filing", "country-mexico"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority"],
+  sources: ["vbIndex", "aosCharts", "visaPriority"],
   en: {
     path: "visa-bulletin/history",
     nav: 'Bulletin history', card: 'Every Visa Bulletin since December 2001 on one screen: pick a month, a category and a country.',
@@ -44,7 +44,7 @@ export default definePage({
 <p><strong>2019 to 2022.</strong> F2A, spouses and children of green card holders, turned current in July 2019 and stayed there through the pandemic years, as did EB-3 for most countries for long stretches.</p>
 <p><strong>2023.</strong> The current boxes closed. F2A dropped to ${h.cell(at('F2A', 'ROW', '2023-04'))} in April and ${h.cell(at('F2A', 'ROW', '2023-08'))} in August; EB-3 worldwide to ${h.cell(at('EB3', 'ROW', '2023-08'))}; EB-1 India to ${h.cell(at('EB1', 'IN', '2023-08'))}. Since 2001, EB-3 worldwide has stepped back ${h.num(r.eb3Row.n)} times and F2A ${h.num(r.f2aRow.n)} times.</p>
 <h2>Using the past without overreading it</h2>
-<p>The archive is what our forecasts learn from, and also a warning: every one of these episodes came after a period that looked steady. The ${h.a('guide-retrogression', 'retrogression guide')} explains why steps back happen, and the ${h.a('visa-bulletin-predictions', 'predictions page')} shows where the record is regular enough to forecast. Sources: the ${h.src('vbIndex', 'State Department Visa Bulletin index')} and its ${h.src('vbMirror', 'archive host')}.</p>`,
+<p>The archive is what our forecasts learn from, and also a warning: every one of these episodes came after a period that looked steady. The ${h.a('guide-retrogression', 'retrogression guide')} explains why steps back happen, and the ${h.a('visa-bulletin-predictions', 'predictions page')} shows where the record is regular enough to forecast. Source: the ${h.src('vbIndex', 'State Department Visa Bulletin index')}.</p>`,
   },
   es: {
     path: "boletin-de-visas/historial",

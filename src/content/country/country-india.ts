@@ -30,7 +30,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "EB2", "country": "IN"},
   data: {"countryAll": "IN"},
   related: ["eb-2-india", "eb-3-india", "f4-india", "guide-per-country", "guide-chargeability"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority", "ina203"],
+  sources: ["vbIndex", "aosCharts", "visaPriority", "ina203"],
   en: {
     path: "country/india",
     nav: 'India', card: 'Every Visa Bulletin category for people born in India, side by side with the worldwide dates.',

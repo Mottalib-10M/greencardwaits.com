@@ -26,10 +26,10 @@ const chartEs = (c: string) => (c === 'DFF' ? 'fechas de presentación' : 'fecha
 
 export default definePage({
   id: "visa-bulletin", group: "bulletin", order: 10,
-  tool: {"kind": "bulletin", "month": "2026-10", "cat": "F2B", "country": "MX"},
-  data: {"special": "month", "month": "2026-10"},
+  tool: {"kind": "bulletin", "month": LATEST, "cat": "F2B", "country": "MX"},
+  data: {"special": "month", "month": LATEST},
   related: ["visa-bulletin-predictions", "visa-bulletin-history", "visa-bulletin-2026-09", "guide-final-action-vs-dates-for-filing", "priority-date-calculator"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority", "vbOct2026", "ina203"],
+  sources: ["vbIndex", "aosCharts", "visaPriority", "ina203"],
   en: {
     path: "visa-bulletin",
     nav: 'Visa Bulletin', card: 'This month’s Final Action Dates and Dates for Filing for every category and country, with what moved.',
@@ -52,7 +52,7 @@ export default definePage({
 <h2>The chart USCIS accepts for Form I-485</h2>
 <p>Two charts appear in each bulletin. Final Action Dates govern approval; Dates for Filing let people hand in Form I-485 earlier. Which one counts for filing inside the United States is not set by the bulletin but by USCIS, on its ${h.src('aosCharts', 'filing charts page')}. For ${h.month(h.P.aosChart.month)} it chose ${famChart === empChart ? `${chartEn(famChart)} for both family and employment cases` : `${chartEn(famChart)} for family cases and ${chartEn(empChart)} for employment cases`}, checked on ${h.date(h.P.aosChart.reviewed)}. Abroad, an immigrant visa can only be issued once the Final Action Date has passed the priority date.</p>
 <h2>Where these numbers come from</h2>
-<p>Family preference visas are capped at ${h.num(h.P.limits.family)} a year and employment visas at ${h.num(h.P.limits.employment)}, with no country above ${h.pct(h.P.limits.perCountryShare)} of the total (${h.src('ina203', 'INA sections 201 to 203')}). We read each bulletin from the State Department's own archive (${h.src('vbOct2026', `bulletin for ${h.month(LATEST)}`)}) the day it appears, and type nothing by hand. To test your own date, use the ${h.a('priority-date-calculator', 'priority date calculator')}.</p>`,
+<p>Family preference visas are capped at ${h.num(h.P.limits.family)} a year and employment visas at ${h.num(h.P.limits.employment)}, with no country above ${h.pct(h.P.limits.perCountryShare)} of the total (${h.src('ina203', 'INA sections 201 to 203')}). We read each bulletin from the State Department's own archive (${h.src('vbIndex', `bulletin for ${h.month(LATEST)}`)}) the day it appears, and type nothing by hand. To test your own date, use the ${h.a('priority-date-calculator', 'priority date calculator')}.</p>`,
   },
   es: {
     path: "boletin-de-visas",

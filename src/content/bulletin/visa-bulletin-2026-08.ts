@@ -19,7 +19,7 @@ export default definePage({
   tool: {"kind": "bulletin", "month": "2026-08", "cat": "F2A", "country": "MX"},
   data: {"month": "2026-08"},
   related: ["visa-bulletin", "visa-bulletin-history", "visa-bulletin-predictions", "f2a", "f2a-mexico"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority", "ina203"],
+  sources: ["vbIndex", "aosCharts", "visaPriority", "ina203"],
   en: {
     path: "visa-bulletin/2026-08",
     nav: 'August 2026', card: 'F2A jumped about a year and a half and came within days of current; F1 and F4 worldwide also moved.',

@@ -27,7 +27,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "EB3", "country": "PH"},
   data: {"cat": "EB3", "country": "PH"},
   related: ["eb-3", "country-philippines", "eb-3-other-workers", "i-140-processing-time", "i-485-employment-processing-time"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority", "i140Form", "itData", "eb3Page", "cfr656_5", "cfr204_5"],
+  sources: ["vbIndex", "aosCharts", "visaPriority", "i140Form", "itData", "eb3Page", "cfr656_5", "cfr204_5"],
   en: {
     path: "employment/eb-3/philippines",
     nav: 'EB-3 Philippines', card: 'Filipino skilled workers and nurses: a column that splits from the worldwide date about half the time, and its many reversals.',

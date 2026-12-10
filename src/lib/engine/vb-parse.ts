@@ -1,7 +1,7 @@
 /**
  * Parseur du Visa Bulletin (Département d'État), toutes époques confondues : décembre 2001 à aujourd'hui.
  *
- * Aucune dépendance : le HTML de adoptions.state.gov est lu par expressions régulières, tableau par tableau.
+ * Aucune dépendance : le HTML du Département d'État (travel.state.gov) est lu par expressions régulières, tableau par tableau.
  * Ce qui change d'une époque à l'autre et que le parseur normalise (tests : tests/vb-parse.test.ts) :
  *  - libellés : « 1st » / « F1 », « 2A* » / « F2A », EB-5 renommé quatre fois (5th, C5/T5, Unreserved, Set Aside) ;
  *  - colonnes : Chine absente des premiers bulletins, El Salvador/Guatemala/Honduras et Vietnam certaines années,

@@ -29,7 +29,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "EB3", "country": "ROW", "pd": "2025-02-01"},
   data: {"special": "predictions"},
   related: ["visa-bulletin", "priority-date-calculator", "guide-retrogression", "visa-bulletin-history", "guide-bulletin-release"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority", "ina203", "vbDec2022", "ivPosts"],
+  sources: ["vbIndex", "aosCharts", "visaPriority", "ina203", "vbDec2022", "ivPosts"],
   en: {
     path: "visa-bulletin/predictions",
     nav: 'Predictions', card: 'Graded forecast ranges for people a year behind each cutoff, and the boxes where we refuse to guess.',

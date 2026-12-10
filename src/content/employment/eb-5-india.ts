@@ -26,7 +26,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "EB5", "country": "IN"},
   data: {"cat": "EB5", "country": "IN"},
   related: ["eb-5", "country-india", "eb-5-china", "i-526e-processing-time", "guide-portability"],
-  sources: ["vbIndex", "vbMirror", "vbOct2026", "aosCharts", "visaPriority", "i526eForm"],
+  sources: ["vbIndex", "vbOct2026", "aosCharts", "visaPriority", "i526eForm"],
   en: {
     path: "employment/eb-5/india",
     nav: 'EB-5 India', card: 'Indian investors in the unreserved row: a queue born in 2022, a summer 2026 freeze and set-asides that stay open.',

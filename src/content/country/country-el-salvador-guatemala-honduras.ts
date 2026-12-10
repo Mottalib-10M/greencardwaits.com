@@ -33,7 +33,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "F4", "country": "ROW"},
   data: {"countryAll": "ROW"},
   related: ["eb-4", "country-mexico", "guide-per-country", "guide-chargeability", "f4"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority", "ina203"],
+  sources: ["vbIndex", "aosCharts", "visaPriority", "ina203"],
   en: {
     path: "country/el-salvador-guatemala-honduras",
     nav: 'El Salvador, Guatemala, Honduras', card: 'Born in El Salvador, Guatemala or Honduras: the EB-4 column that came and went, and the dates you use today.',

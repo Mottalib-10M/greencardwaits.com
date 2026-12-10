@@ -36,7 +36,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "EB2", "country": "CN"},
   data: {"countryAll": "CN"},
   related: ["eb-2-china", "eb-5-china", "eb-3-china", "guide-per-country", "guide-chargeability"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority", "ina203"],
+  sources: ["vbIndex", "aosCharts", "visaPriority", "ina203"],
   en: {
     path: "country/china",
     nav: 'China', card: 'Every Visa Bulletin category for people born in mainland China, with the worldwide date beside it.',

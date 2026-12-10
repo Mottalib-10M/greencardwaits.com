@@ -51,7 +51,7 @@ export default definePage({
   id: "guide-retrogression", group: "guides", order: 703,
   mini: "retro",
   related: ["priority-date-calculator", "visa-bulletin-history", "guide-bulletin-release", "guide-final-action-vs-dates-for-filing", "visa-bulletin-predictions"],
-  sources: ["visaPriority", "vbOct2026", "vbIndex", "vbMirror"],
+  sources: ["visaPriority", "vbOct2026", "vbIndex"],
   en: {
     path: "guides/retrogression",
     nav: 'Visa retrogression', card: 'Why a Visa Bulletin cutoff moves backwards, how often it has happened in each case since 2001, and how long recovery took.',

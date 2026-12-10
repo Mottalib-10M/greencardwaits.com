@@ -26,7 +26,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "EB3", "country": "IN"},
   data: {"cat": "EB3", "country": "IN"},
   related: ["eb-3", "country-india", "eb-2-india", "guide-eb2-to-eb3", "guide-portability"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority", "i140Form"],
+  sources: ["vbIndex", "aosCharts", "visaPriority", "i140Form"],
   en: {
     path: "employment/eb-3/india",
     nav: 'EB-3 India', card: 'Indian skilled workers and professionals: a cutoff that took five years to climb back, and its tug of war with EB-2 India.',

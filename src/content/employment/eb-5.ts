@@ -31,7 +31,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "EB5", "country": "ROW"},
   data: {"cat": "EB5", "country": "ROW"},
   related: ["eb-5-china", "eb-5-india", "i-526e-processing-time", "employment-green-card-cost", "guide-chargeability"],
-  sources: ["vbIndex", "vbMirror", "vbOct2026", "aosCharts", "visaPriority", "i526eForm", "itData", "g1055"],
+  sources: ["vbIndex", "vbOct2026", "aosCharts", "visaPriority", "i526eForm", "itData", "g1055"],
   en: {
     path: "employment/eb-5",
     nav: 'EB-5 investors', card: 'Fifth preference: the unreserved investor cutoff, the rural, high-unemployment and infrastructure set-asides, and I-526E time.',

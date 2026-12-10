@@ -25,7 +25,7 @@ export default definePage({
   tool: {"kind": "bulletin", "month": "2026-09", "cat": "F3", "country": "ROW"},
   data: {"month": "2026-09"},
   related: ["visa-bulletin", "visa-bulletin-history", "visa-bulletin-predictions", "f3", "f4"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority", "ina203"],
+  sources: ["vbIndex", "aosCharts", "visaPriority", "ina203"],
   en: {
     path: "visa-bulletin/2026-09",
     nav: 'September 2026', card: 'Fiscal year 2026 ends with the biggest family jumps of the year: F3, F4, F2B and F1 worldwide.',

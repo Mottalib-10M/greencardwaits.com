@@ -27,7 +27,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "EB4", "country": "ROW"},
   data: {"cat": "EB4", "country": "ROW"},
   related: ["employment-green-card-cost", "i-485-employment-processing-time", "guide-retrogression", "guide-final-action-vs-dates-for-filing"],
-  sources: ["vbIndex", "vbMirror", "vbOct2026", "aosCharts", "visaPriority", "uscisReport", "ina203"],
+  sources: ["vbIndex", "vbOct2026", "aosCharts", "visaPriority", "uscisReport", "ina203"],
   en: {
     path: "employment/eb-4",
     nav: 'EB-4 special immigrants', card: 'Fourth preference: special immigrants and religious workers, a cutoff that only appeared in 2023, and the 2025 freeze.',

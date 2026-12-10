@@ -18,7 +18,7 @@ export default definePage({
   tool: {"kind": "bulletin", "month": "2026-07", "cat": "EB2", "country": "IN"},
   data: {"month": "2026-07"},
   related: ["visa-bulletin", "visa-bulletin-history", "visa-bulletin-predictions", "eb-3-china", "visa-bulletin-2026-08"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority"],
+  sources: ["vbIndex", "aosCharts", "visaPriority"],
   en: {
     path: "visa-bulletin/2026-07",
     nav: 'July 2026', card: 'EB-2 and EB-5 India marked unavailable, EB-3 China up almost five months, F1 worldwide forward.',

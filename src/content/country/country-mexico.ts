@@ -31,7 +31,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "F2B", "country": "MX"},
   data: {"countryAll": "MX"},
   related: ["f3-mexico", "f4-mexico", "f2a-mexico", "f2b-mexico", "guide-chargeability"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority", "ina203"],
+  sources: ["vbIndex", "aosCharts", "visaPriority", "ina203"],
   en: {
     path: "country/mexico",
     nav: 'Mexico', card: 'Every Visa Bulletin category for people born in Mexico, with the worldwide date for comparison.',

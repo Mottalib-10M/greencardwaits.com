@@ -4,9 +4,11 @@
  *   node scripts/build-bulletins.ts            # lit le cache scripts/.cache-raw/vb/, télécharge ce qui manque
  *   node scripts/build-bulletins.ts --refresh  # relit l'index et retélécharge le dernier bulletin
  *
- * Source : https://adoptions.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html (miroir du
- * Département d'État ; travel.state.gov refuse les robots, on ne contourne pas). L'URL de chaque bulletin est
- * prise dans l'index, jamais reconstruite (octobre 2026 est rangé sous /2027/, exercice fiscal).
+ * Source : https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html. Le miroir
+ * adoptions.state.gov a disparu (oct. 2026) et travel.state.gov refuse les robots (403, défi Cloudflare) : on ne
+ * contourne pas. Chaque mois, enregistrer depuis un vrai navigateur l'index et le nouveau bulletin dans
+ * scripts/.cache-raw/vb/, puis lancer ce script SANS --refresh. L'URL de chaque bulletin est prise dans l'index,
+ * jamais reconstruite (octobre 2026 est rangé sous /2027/, exercice fiscal).
  * Sortie : src/data/visa-bulletin.json (versionné). Le build échoue si une case attendue manque.
  */
 import { mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -16,7 +18,7 @@ import { parseBulletin, integrity, monthFromUrl, type Bulletin } from '../src/li
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = join(ROOT, 'scripts/.cache-raw/vb');
-const HOST = 'https://adoptions.state.gov';
+const HOST = 'https://travel.state.gov';
 const INDEX = `${HOST}/content/travel/en/legal/visa-law0/visa-bulletin.html`;
 const UA = 'Mozilla/5.0 (compatible; greencardwaits-data/1.0; +contact via site)';
 mkdirSync(CACHE, { recursive: true });

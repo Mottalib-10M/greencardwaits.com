@@ -1,6 +1,6 @@
 name: Monthly data refresh
 
-# Du 5 au 25 de chaque mois : nouveau Visa Bulletin (adoptions.state.gov), tableau imposé par USCIS, délais USCIS (ImmigrationTimes.org,
+# Du 5 au 25 de chaque mois : nouveau Visa Bulletin (travel.state.gov), tableau imposé par USCIS, délais USCIS (ImmigrationTimes.org,
 # CC BY 4.0) et édition du barème G-1055. Si le bulletin ou les délais changent, les séries, le rétro-test et les
 # tests sont relancés et le résultat est poussé sur main (le job relance alors deploy.yml : un push fait avec GITHUB_TOKEN ne déclenche pas les autres workflows). Si l'édition du G-1055 change, le job
 # échoue : les frais se relisent à la main (CONTRIBUTING-PAGES.md). Les pages mensuelles du bulletin s'ajoutent à la main.
@@ -24,7 +24,13 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - name: Visa Bulletin, séries et rétro-test
-        run: node scripts/build-bulletins.ts --refresh && node scripts/build-forecast.ts
+        # travel.state.gov refuse les robots (403) depuis la disparition du miroir adoptions.state.gov (oct. 2026) :
+        # le bulletin se relève chaque mois en local par un vrai navigateur (scripts/build-bulletins.ts). Un échec ici
+        # n'empêche plus les délais USCIS, les tests et le commit (42 passages perdus du 16/10 au 10/12/2026).
+        run: |
+          rc=0; node scripts/build-bulletins.ts --refresh || rc=$?
+          if [ "$rc" != 0 ]; then echo "::warning::Visa Bulletin non lu par la machine : le relever en local (echeances.json)"; fi
+          node scripts/build-forecast.ts
       - name: Tableau imposé par USCIS (filing charts)
         # Code 2 = page USCIS injoignable ou illisible : avertissement, aosChart reste tel quel.
         run: |

@@ -23,7 +23,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "EB1", "country": "IN"},
   data: {"cat": "EB1", "country": "IN"},
   related: ["eb-1", "country-india", "eb-2-india", "guide-portability", "i-485-employment-processing-time"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority", "i140Form"],
+  sources: ["vbIndex", "aosCharts", "visaPriority", "i140Form"],
   en: {
     path: "employment/eb-1/india",
     nav: 'EB-1 India', card: 'Indian priority workers: a line that was Current until 2022, its record drop in 2023 and the 2026 seesaw.',

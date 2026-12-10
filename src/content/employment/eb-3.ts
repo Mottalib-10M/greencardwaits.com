@@ -30,7 +30,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "EB3", "country": "ROW"},
   data: {"cat": "EB3", "country": "ROW"},
   related: ["eb-3-other-workers", "eb-3-philippines", "eb-3-india", "guide-eb2-to-eb3", "i-140-processing-time"],
-  sources: ["vbIndex", "vbMirror", "vbOct2026", "aosCharts", "visaPriority", "i140Form", "itData", "eb3Page", "cfr204_5"],
+  sources: ["vbIndex", "vbOct2026", "aosCharts", "visaPriority", "i140Form", "itData", "eb3Page", "cfr204_5"],
   en: {
     path: "employment/eb-3",
     nav: 'EB-3 skilled workers', card: 'Third preference: the worldwide cutoff for skilled workers and professionals, its October 2026 step back and the history.',

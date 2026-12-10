@@ -165,8 +165,8 @@ describe('bulletin de novembre 2026', () => {
   });
 });
 
-describe('frais G-1055 (édition 10/26/26) et Département d’État', () => {
-  it('édition lue', () => expect(P.g1055_edition).toBe('10/26/26'));
+describe('frais G-1055 (édition 11/30/26) et Département d’État', () => {
+  it('édition lue', () => expect(P.g1055_edition).toBe('11/30/26'));
   it('carte verte par mariage, papier, avec permis de travail et advance parole : 675 + 1 440 + 260 + 630', () => {
     expect(feeTotal(DEFAULT_FEES).total).toBe(3005);
   });
@@ -184,6 +184,11 @@ describe('frais G-1055 (édition 10/26/26) et Département d’État', () => {
   it('emploi, ajustement : I-140 715 + 600 (Asylum Program) + I-485 1 440, sans options', () => {
     expect(feeTotal({ ...DEFAULT_FEES, path: 'employment', ead: false, advanceParole: false }).total).toBe(2755);
     expect(feeTotal({ ...DEFAULT_FEES, path: 'employment', ead: false, advanceParole: false, smallEmployer: true }).total).toBe(2455);
+  });
+  it('EB-5, ajustement : I-526E 7 850 + fonds d’intégrité 1 100 + I-485 1 440 + I-765 260 + I-131 630, aucun I-140', () => {
+    const t = feeTotal({ ...DEFAULT_FEES, path: 'employment', investor: true });
+    expect(t.total).toBe(11280);
+    expect(t.lines.some((l) => l.form === 'I-140')).toBe(false);
   });
   it('emploi, consulaire : 715 + 600 + 345 + 235', () => expect(feeTotal({ ...DEFAULT_FEES, path: 'employment-consular' }).total).toBe(1895));
   it('fiancé(e) K-1 puis I-485 : 675 + 265 + 1 440 + 260 + 630', () => expect(feeTotal({ ...DEFAULT_FEES, path: 'k1' }).total).toBe(3270));

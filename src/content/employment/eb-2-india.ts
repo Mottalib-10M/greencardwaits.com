@@ -22,7 +22,7 @@ export default definePage({
   tool: { kind: 'greencard', cat: 'EB2', country: 'IN', pd: '2014-06-01' },
   data: { cat: 'EB2', country: 'IN' },
   related: ['eb-2', 'country-india', 'eb-3-india', 'guide-eb2-to-eb3', 'i-485-employment-processing-time'],
-  sources: ['vbIndex', 'vbMirror', 'aosCharts', 'visaPriority', 'i140Form'],
+  sources: ['vbIndex', 'aosCharts', 'visaPriority', 'i140Form'],
   en: {
     path: 'employment/eb-2/india',
     nav: 'EB-2 India', card: 'The longest-running employment backlog: cutoff, filing chart, history since 2001 and our graded forecast.',

@@ -30,7 +30,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "EB5", "country": "CN"},
   data: {"cat": "EB5", "country": "CN"},
   related: ["eb-5", "country-china", "eb-5-india", "i-526e-processing-time", "guide-chargeability"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority", "i526eForm", "itData"],
+  sources: ["vbIndex", "aosCharts", "visaPriority", "i526eForm", "itData"],
   en: {
     path: "employment/eb-5/china",
     nav: 'EB-5 China', card: 'Investors born in mainland China: the oldest unreserved investor queue, its widest gap between the two charts, and set-asides.',

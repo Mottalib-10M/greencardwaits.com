@@ -20,7 +20,7 @@ export default definePage({
   tool: {"kind": "bulletin", "month": "2026-06", "cat": "EB2", "country": "IN"},
   data: {"month": "2026-06"},
   related: ["visa-bulletin", "visa-bulletin-history", "visa-bulletin-predictions", "eb-2-india", "visa-bulletin-2026-07"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority"],
+  sources: ["vbIndex", "aosCharts", "visaPriority"],
   en: {
     path: "visa-bulletin/2026-06",
     nav: 'June 2026', card: 'The month EB-2 India gave back its spring gain while F2A and F2B kept walking forward.',

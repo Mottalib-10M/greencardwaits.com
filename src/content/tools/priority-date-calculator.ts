@@ -17,7 +17,7 @@ export default definePage({
   id: 'priority-date-calculator', group: 'tools', order: 400,
   tool: { kind: 'greencard', cat: 'EB2', country: 'IN', pd: '2014-06-01' },
   related: ['visa-bulletin-predictions', 'guide-priority-date', 'uscis-fee-calculator', 'visa-bulletin-history'],
-  sources: ['vbIndex', 'vbMirror', 'aosCharts', 'visaPriority'],
+  sources: ['vbIndex', 'aosCharts', 'visaPriority'],
   en: {
     path: 'tools/priority-date-calculator',
     nav: 'Priority date calculator', card: 'When will my priority date be current? A forecast range, its past error, filing status and fees.',

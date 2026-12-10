@@ -25,7 +25,7 @@ export default definePage({
   tool: {"kind": "greencard", "cat": "EB1", "country": "CN"},
   data: {"cat": "EB1", "country": "CN"},
   related: ["eb-1", "country-china", "eb-1-india", "guide-chargeability", "i-485-employment-processing-time"],
-  sources: ["vbIndex", "vbMirror", "aosCharts", "visaPriority", "i140Form"],
+  sources: ["vbIndex", "aosCharts", "visaPriority", "i140Form"],
   en: {
     path: "employment/eb-1/china",
     nav: 'EB-1 China', card: 'Priority workers born in mainland China: a slow, steady line since 2023, the 2016 break and why no date is forecast.',
