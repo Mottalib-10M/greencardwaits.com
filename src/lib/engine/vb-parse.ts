@@ -41,6 +41,13 @@ export function monthFromUrl(url: string): string {
   return `${m[2]}-${String(i + 1).padStart(2, '0')}`;
 }
 
+/** « 2026-12 » → adresse du bulletin du mois sur travel.state.gov. Dossier = exercice fédéral (octobre à décembre : année suivante) ;
+ *  règle vérifiée sur les 296 liens de l'index officiel (cache du 2026-12-10), 0 écart. */
+export function bulletinUrl(month: string): string {
+  const y = Number(month.slice(0, 4)), m = Number(month.slice(5, 7));
+  return `https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/${m >= 10 ? y + 1 : y}/visa-bulletin-for-${MONTH_NAMES[m - 1]}-${y}.html`;
+}
+
 const decode = (s: string) =>
   s.replace(/&nbsp;|&#160;/gi, ' ').replace(/&amp;/gi, '&').replace(/&#8211;|&ndash;/gi, '-').replace(/&#\d+;|&[a-z]+;/gi, ' ');
 // Balises en ligne (« 1<sup>st</sup> », « <b>F1</b> ») retirées sans espace ; les autres valent une espace.

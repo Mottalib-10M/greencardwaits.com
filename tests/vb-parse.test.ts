@@ -4,7 +4,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { parseBulletin, parseCell, rowCategory, columnCountry, monthFromUrl, integrity } from '../src/lib/engine/vb-parse';
+import { parseBulletin, parseCell, rowCategory, columnCountry, monthFromUrl, integrity, bulletinUrl } from '../src/lib/engine/vb-parse';
 import VB from '../src/data/visa-bulletin.json';
 
 const fx = (m: string) => readFileSync(new URL(`./fixtures/visa-bulletin-for-${m}.html.txt`, import.meta.url), 'utf8');
@@ -112,5 +112,14 @@ describe('archive complète', () => {
     expect(VB.first).toBe('2001-12');
     expect(VB.latest >= '2026-11').toBe(true);
     for (const b of VB.bulletins as any[]) expect(integrity(b)).toEqual([]);
+  });
+});
+
+describe('bulletinUrl (décision 2026-12-21 : lien vers le bulletin du mois)', () => {
+  it('dossier = exercice fédéral ; retour au mois par monthFromUrl', () => {
+    expect(bulletinUrl('2026-10')).toBe('https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-october-2026.html');
+    expect(bulletinUrl('2022-12')).toBe('https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2023/visa-bulletin-for-december-2022.html');
+    expect(bulletinUrl('2026-09')).toContain('/visa-bulletin/2026/visa-bulletin-for-september-2026.html');
+    for (const m of ['2001-12', '2026-01', '2026-12']) expect(monthFromUrl(bulletinUrl(m))).toBe(m);
   });
 });

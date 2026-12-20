@@ -13,6 +13,7 @@ import { evaluate, CAT_LABEL, COUNTRY_LABEL, COUNTRIES, MONTHS, LATEST, LATEST_I
 import { feeTotal, DEFAULT_FEES, type Path } from '../../lib/engine/fees';
 import { isoToDays, addMonths } from '../../lib/engine/forecast';
 import { chartSvg } from '../../lib/chart';
+import { bulletinUrl } from '../../lib/engine/vb-parse';
 import PT from '../../data/ptimes-latest.json';
 
 // shortcut: date du navigateur (UTC), un jour d'écart possible autour de minuit ; suffisant pour refuser une date future.
@@ -124,7 +125,7 @@ export default function GreenCardTool({ lang = 'en', cat: c0 = 'F2B', country: k
           <Steps lang={lang} steps={steps} />
           <Actions lang={lang} ics={ics} text={() => `${label}: ${value}. ${sub}`} />
           {/* Le bulletin et sa règle « antérieure à la date » ; le délai I-140 est une autre mesure, expliquée sur sa page. */}
-          {r && r.status !== 'noqueue' && <p className="mt-3 text-xs text-navy-600">{tx(lang, 'Current means a priority date earlier than the cutoff; the same day as the cutoff is not yet current. Source: ', 'Al día significa una fecha de prioridad anterior a la fecha límite; el mismo día aún no lo está. Fuente: ')}<a className="underline" href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html">{tx(lang, `Visa Bulletin, ${f.month(LATEST)}`, `Visa Bulletin, ${f.month(LATEST)}`)}</a>.</p>}
+          {r && r.status !== 'noqueue' && <p className="mt-3 text-xs text-navy-600">{tx(lang, 'Current means a priority date earlier than the cutoff; the same day as the cutoff is not yet current. Source: ', 'Al día significa una fecha de prioridad anterior a la fecha límite; el mismo día aún no lo está. Fuente: ')}<a className="underline" href={bulletinUrl(LATEST)}>{tx(lang, `Visa Bulletin, ${f.month(LATEST)}`, `Visa Bulletin, ${f.month(LATEST)}`)}</a>.</p>}
           {i140Href && !fam && cat !== 'IR' && <p className="mt-2 text-sm"><a className="inline-flex min-h-11 items-center font-medium text-accent-700 underline" href={i140Href}>{tx(lang, 'What the I-140 processing time measures (not this wait)', 'Qué mide el plazo del I-140 (no esta espera)')}</a></p>}
           {feesHref && <p className="mt-3 text-sm"><a className="font-medium text-accent-700 underline" href={feesHref}>{tx(lang, 'Fee details, line by line', 'Detalle de las tarifas')}</a></p>}
         </div>
