@@ -160,6 +160,14 @@ describe('bulletin de novembre 2026', () => {
     expect(r.status).toBe('current');
     expect(r.canFile).toBe(true);
   });
+  // Règle du bulletin : « priority date earlier than the listed date ». La veille du seuil est courante, le jour même ne l'est pas.
+  it('F2B reste du monde, veille, jour et lendemain du seuil (FAD 22AUG20, DFF 01SEP20)', () => {
+    expect(evaluate('F2B', 'ROW', '2020-08-21', NOV26).status).toBe('current');
+    expect(evaluate('F2B', 'ROW', '2020-08-22', NOV26).status).not.toBe('current');
+    expect(evaluate('F2B', 'ROW', '2020-08-23', NOV26).status).not.toBe('current');
+    expect(evaluate('F2B', 'ROW', '2020-08-31', NOV26).canFile).toBe(true);
+    expect(evaluate('F2B', 'ROW', '2020-09-01', NOV26).canFile).toBe(false);
+  });
   it('F1 reste du monde, priorité 1er juin 2020 : courante en novembre 2026', () => {
     expect(evaluate('F1', 'ROW', '2020-06-01', NOV26).status).toBe('current');
   });

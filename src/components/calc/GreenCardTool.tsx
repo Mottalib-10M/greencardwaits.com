@@ -15,21 +15,24 @@ import { isoToDays, addMonths } from '../../lib/engine/forecast';
 import { chartSvg } from '../../lib/chart';
 import PT from '../../data/ptimes-latest.json';
 
+// shortcut: date du navigateur (UTC), un jour d'écart possible autour de minuit ; suffisant pour refuser une date future.
+const TODAY = new Date().toISOString().slice(0, 10);
 const CATS: Cat[] = ['IR', 'F1', 'F2A', 'F2B', 'F3', 'F4', 'EB1', 'EB2', 'EB3', 'EW', 'EB4', 'EB5'];
 type Office = { name: string; n400: any; i485fam: { min: number | null; max: number | null } | null };
 const OFFICES = PT.offices as unknown as Record<string, Office>;
 const OFFICE_OPTS = Object.entries(OFFICES).sort((a, b) => a[1].name.localeCompare(b[1].name));
 
-export interface GreenCardProps { lang?: L; cat?: Cat; country?: Country; pd?: string; methodHref?: string; feesHref?: string; compact?: boolean }
+export interface GreenCardProps { lang?: L; cat?: Cat; country?: Country; pd?: string; methodHref?: string; feesHref?: string; i140Href?: string; compact?: boolean }
 
-export default function GreenCardTool({ lang = 'en', cat: c0 = 'F2B', country: k0 = 'MX', pd: pd0, methodHref, feesHref, compact = false }: GreenCardProps) {
+export default function GreenCardTool({ lang = 'en', cat: c0 = 'F2B', country: k0 = 'MX', pd: pd0, methodHref, feesHref, i140Href, compact = false }: GreenCardProps) {
   const f = fm(lang);
   const [cat, setCat] = useState<Cat>(c0);
   const [country, setCountry] = useState<Country>(k0);
   const [pd, setPd] = useState(pd0 ?? '2012-06-15');
   const [where, setWhere] = useState<'us' | 'abroad'>('us');
   const [office, setOffice] = useState('');
-  const ok = isIso(pd);
+  // Date lue par le champ, redite en toutes lettres ; une date future ou hors bornes n'est pas calculée.
+  const ok = isIso(pd) && pd >= '1975-01-01' && pd <= TODAY;
   const r = useMemo(() => (ok ? evaluate(cat, country, pd) : null), [cat, country, pd, ok]);
   const fam = isFamily(cat);
   const path: Path = where === 'abroad' ? (fam ? 'family-consular' : 'employment-consular') : fam ? 'marriage' : 'employment';
@@ -41,16 +44,20 @@ export default function GreenCardTool({ lang = 'en', cat: c0 = 'F2B', country: k
   let label = '', value = '', sub = '';
   const rows: Row[] = [];
   const steps: string[] = [];
-  if (!r) { label = tx(lang, 'Priority date', 'Fecha de prioridad'); value = tx(lang, 'Enter a date', 'Escriba una fecha'); }
+  if (!r) { label = tx(lang, 'Priority date', 'Fecha de prioridad'); value = tx(lang, 'Enter a date', 'Escriba una fecha'); if (isIso(pd)) sub = tx(lang, 'A priority date is a past date, from 1975 to today.', 'La fecha de prioridad es una fecha pasada, de 1975 a hoy.'); }
   else if (r.status === 'noqueue') {
     label = tx(lang, 'Visa Bulletin wait', 'Espera del boletín'); value = tx(lang, 'No queue', 'Sin fila');
     sub = tx(lang, 'Immediate relatives are not subject to the yearly limits: only USCIS or the consulate sets the pace.', 'Los familiares inmediatos no están sujetos a los límites anuales: el ritmo lo marcan USCIS o el consulado.');
   } else if (r.status === 'current') {
     label = tx(lang, `${f.month(LATEST)} bulletin`, `Boletín de ${f.month(LATEST)}`); value = tx(lang, 'Current', 'Al día');
     sub = tx(lang, 'Your date is before the Final Action cutoff: a green card can be approved this month.', 'Su fecha es anterior a la fecha de acción final: la green card puede aprobarse este mes.');
-  } else if (r.status === 'unavailable') {
+  } else if (r.status === 'unavailable' && r.fad === 'U') {
     label = tx(lang, `${f.month(LATEST)} bulletin`, `Boletín de ${f.month(LATEST)}`); value = tx(lang, 'Unavailable', 'No disponible');
     sub = tx(lang, 'The category shows “U” this month: no visas can be issued until it reopens.', 'La categoría marca “U” este mes: no se emiten visas hasta que se reabra.');
+  } else if (r.status === 'unavailable') {
+    // Pas un « U » du bulletin : la date n'a pas d'historique assez long (ou la case manque) ; on ne dit rien de plus que la case du mois.
+    label = tx(lang, 'Forecast', 'Pronóstico'); value = tx(lang, 'No reliable forecast', 'Sin pronóstico fiable');
+    sub = tx(lang, 'This cutoff has too little history in the bulletins we read to estimate a date. The bulletin cutoffs for this month are below.', 'Esta fecha límite tiene muy poco historial en los boletines leídos para estimar una fecha. Las fechas del mes están abajo.');
   } else if (r.reliable && r.range) {
     label = tx(lang, 'Likely current', 'Probablemente al día');
     value = r.range[2] ? `${f.month(r.range[0]!)} – ${f.month(r.range[2])}` : tx(lang, `after ${f.month(r.range[0]!)}`, `después de ${f.month(r.range[0]!)}`);
@@ -61,8 +68,8 @@ export default function GreenCardTool({ lang = 'en', cat: c0 = 'F2B', country: k
   }
 
   if (r && r.status !== 'noqueue') {
-    rows.push({ label: tx(lang, 'Final Action Date', 'Fecha de acción final'), value: r.fad === 'C' ? tx(lang, 'Current', 'Al día') : r.fad === 'U' ? 'U' : f.date(r.fad) });
-    rows.push({ label: tx(lang, 'Date for Filing', 'Fecha de presentación'), value: r.dff === 'C' ? tx(lang, 'Current', 'Al día') : r.dff === 'U' ? 'U' : f.date(r.dff) });
+    rows.push({ label: tx(lang, `Final Action Date, ${f.month(LATEST)} bulletin`, `Fecha de acción final, boletín de ${f.month(LATEST)}`), value: r.fad === 'C' ? tx(lang, 'Current', 'Al día') : r.fad === 'U' ? 'U' : f.date(r.fad) });
+    rows.push({ label: tx(lang, `Date for Filing, ${f.month(LATEST)} bulletin`, `Fecha de presentación, boletín de ${f.month(LATEST)}`), value: r.dff === 'C' ? tx(lang, 'Current', 'Al día') : r.dff === 'U' ? 'U' : f.date(r.dff) });
     if (where === 'us') rows.push({ label: tx(lang, `I-485 this month (USCIS uses ${r.filingChart === 'DFF' ? 'Dates for Filing' : 'Final Action'})`, `I-485 este mes (USCIS usa ${r.filingChart === 'DFF' ? 'fechas de presentación' : 'acción final'})`), value: r.canFile ? tx(lang, 'You can file', 'Puede presentarlo') : tx(lang, 'Not yet', 'Todavía no'), strong: true });
     if (r.status === 'waiting' && r.backtest) {
       const b = r.backtest;
@@ -103,7 +110,7 @@ export default function GreenCardTool({ lang = 'en', cat: c0 = 'F2B', country: k
           <SelectField id="gc-cat" label={tx(lang, 'Your category', 'Su categoría')} value={cat} onChange={(v) => setCat(v as Cat)} options={CATS.map((c) => ({ value: c, label: CAT_LABEL[lang][c] }))} />
           <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
             <SelectField id="gc-country" label={tx(lang, 'Country of chargeability (birth)', 'País de cargo (nacimiento)')} value={country} onChange={(v) => setCountry(v as Country)} options={COUNTRIES.map((c) => ({ value: c, label: COUNTRY_LABEL[lang][c] }))} />
-            <DateField id="gc-pd" label={tx(lang, 'Priority date (on Form I-797)', 'Fecha de prioridad (en el I-797)')} value={pd} onChange={setPd} />
+            <DateField id="gc-pd" label={tx(lang, 'Priority date (on Form I-797)', 'Fecha de prioridad (en el I-797)')} value={pd} onChange={setPd} max={TODAY} help={ok ? tx(lang, `Read as ${f.date(pd)}`, `Leída como ${f.date(pd)}`) : tx(lang, 'Month, day and year, from 1975 to today', 'Mes, día y año, de 1975 a hoy')} />
           </div>
           <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
             <Toggle id="gc-where" label={tx(lang, 'Where will you apply?', '¿Dónde hará el trámite?')} value={where} onChange={(v) => setWhere(v as 'us' | 'abroad')} options={[{ value: 'us', label: tx(lang, 'In the U.S.', 'En EE. UU.') }, { value: 'abroad', label: tx(lang, 'Consulate', 'Consulado') }]} />
@@ -116,6 +123,9 @@ export default function GreenCardTool({ lang = 'en', cat: c0 = 'F2B', country: k
           <Rows rows={rows} />
           <Steps lang={lang} steps={steps} />
           <Actions lang={lang} ics={ics} text={() => `${label}: ${value}. ${sub}`} />
+          {/* Le bulletin et sa règle « antérieure à la date » ; le délai I-140 est une autre mesure, expliquée sur sa page. */}
+          {r && r.status !== 'noqueue' && <p className="mt-3 text-xs text-navy-600">{tx(lang, 'Current means a priority date earlier than the cutoff; the same day as the cutoff is not yet current. Source: ', 'Al día significa una fecha de prioridad anterior a la fecha límite; el mismo día aún no lo está. Fuente: ')}<a className="underline" href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html">{tx(lang, `Visa Bulletin, ${f.month(LATEST)}`, `Visa Bulletin, ${f.month(LATEST)}`)}</a>.</p>}
+          {i140Href && !fam && cat !== 'IR' && <p className="mt-2 text-sm"><a className="inline-flex min-h-11 items-center font-medium text-accent-700 underline" href={i140Href}>{tx(lang, 'What the I-140 processing time measures (not this wait)', 'Qué mide el plazo del I-140 (no esta espera)')}</a></p>}
           {feesHref && <p className="mt-3 text-sm"><a className="font-medium text-accent-700 underline" href={feesHref}>{tx(lang, 'Fee details, line by line', 'Detalle de las tarifas')}</a></p>}
         </div>
       </div>

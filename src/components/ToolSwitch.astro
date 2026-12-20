@@ -7,12 +7,13 @@ import FeeTool from './calc/FeeTool';
 import CspaTool from './calc/CspaTool';
 import N400Tool from './calc/N400Tool';
 import type { ToolSpec } from '../lib/guide-types';
-import type { Locale } from '../i18n/routes';
+import { route, hasRoute, type Locale } from '../i18n/routes';
 interface Props { tool: ToolSpec; lang: Locale; methodHref: string; feesHref?: string }
 const { tool, lang, methodHref, feesHref } = Astro.props;
 const t = tool as any;
+const i140Href = hasRoute('i-140-processing-time', lang) ? route('i-140-processing-time', lang) : undefined;
 ---
-{tool.kind === 'greencard' && <GreenCardTool client:load lang={lang} cat={t.cat} country={t.country} pd={t.pd} methodHref={methodHref} feesHref={feesHref} />}
+{tool.kind === 'greencard' && <GreenCardTool client:load lang={lang} cat={t.cat} country={t.country} pd={t.pd} methodHref={methodHref} feesHref={feesHref} i140Href={i140Href} />}
 {tool.kind === 'bulletin' && <BulletinCheck client:load lang={lang} month={t.month} pick={t.pick} cat={t.cat} country={t.country} methodHref={methodHref} />}
 {tool.kind === 'ptime' && <TimeChecker client:load lang={lang} kind={t.form} office={t.office} methodHref={methodHref} />}
 {tool.kind === 'fees' && <FeeTool client:load lang={lang} path={t.path} focus={t.focus} methodHref={methodHref} />}

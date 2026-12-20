@@ -57,7 +57,7 @@ const doors = [
     <p class="mt-1 text-sm text-navy-700"><a class="underline" href={route('method', lang)}>{label('method', lang)}</a> · <a class="underline" href={route('about', lang)}>{label('about', lang)}</a></p>
   </header>
   <section id="calculator" class="mt-4" data-outil aria-label={T('Green card wait calculator', 'Calculadora de espera de la green card')}>
-    <GreenCardTool client:load lang={lang} methodHref={route('method', lang)} feesHref={r('uscis-fee-calculator')} />
+    <GreenCardTool client:load lang={lang} methodHref={route('method', lang)} feesHref={r('uscis-fee-calculator')} i140Href={hasRoute('i-140-processing-time', lang) ? route('i-140-processing-time', lang) : undefined} />
   </section>
   </Fragment>
   <section class="mt-8" aria-labelledby="short">
