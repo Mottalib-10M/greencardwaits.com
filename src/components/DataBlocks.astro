@@ -12,15 +12,19 @@ import { chartSvg } from '../lib/chart';
 import { helpers } from '../lib/helpers';
 import PTFULL from '../data/ptimes.json';
 import type { DataSpec } from '../lib/guide-types';
+import { PAGES } from '../lib/guides';
 import type { Locale } from '../i18n/routes';
-interface Props { data: DataSpec; lang: Locale; only?: 'month' | 'office20' | 'allfees' | 'alltimes' | 'predictions' | 'history' }
-const { data, lang, only } = Astro.props;
+interface Props { data: DataSpec; lang: Locale; only?: 'month' | 'office20' | 'allfees' | 'alltimes' | 'predictions' | 'history'; self?: string }
+const { data, lang, only, self } = Astro.props;
 const h = helpers(lang);
 const es = lang === 'es';
 const T = (en: string, sp: string) => (es ? sp : en);
 // « 1 month » au singulier (check-rendu 11) : le nombre affiché décide, pas la valeur brute (0,6 s'affiche « 1 »).
 const mo = (n: number | string) => { const s = typeof n === 'number' ? h.num(n) : n; return s === '1' ? T('1 month', '1 mes') : T(`${s} months`, `${s} meses`); };
 const cell = (c: string) => h.cell(c);
+// Lien vers une page du site si elle existe dans cette langue et n'est pas la page courante ; sinon le texte seul.
+const link = (id: string | undefined, text: string) => (id && id !== self && PAGES.some((p) => p.id === id && p[lang]) ? h.a(id, text) : text);
+const officePage = (code: string) => PAGES.find((p) => p.group === 'office' && p.data?.office === code)?.id;
 const mv = (d: number | null) => (d === null ? '–' : Math.abs(d) < 1 ? T('no change', 'sin cambio') : `<span class="${d > 0 ? 'move-up' : 'move-down'}">${d > 0 ? '▲' : '▼'} ${h.num(Math.round(Math.abs(d)))} ${T('days', 'días')}</span>`);
 const monthIdx = (ym: string) => MONTHS.indexOf(ym);
 const famCats = QUEUE_CATS.filter((c) => c.startsWith('F'));
@@ -102,7 +106,7 @@ if (data.form === 'n-400' || data.form === 'i-485-family' || only === 'office20'
   const key = data.form === 'i-485-family' ? 'i485fam' : 'n400';
   const list = top20.map((c) => [c, OFFICES[c]] as const).filter(([, o]) => o).sort((a, b) => ((a[1] as any)[key]?.max ?? 99) - ((b[1] as any)[key]?.max ?? 99));
   html += `<h2>${T(`${key === 'n400' ? 'N-400' : 'I-485 family'} at the 20 largest field offices`, `${key === 'n400' ? 'N-400' : 'I-485 familiar'} en las 20 oficinas más grandes`)}</h2>`;
-  html += h.table([T('Field office', 'Oficina'), T('Published range', 'Rango publicado'), T('Rank of 90 (1 = fastest)', 'Puesto de 90 (1 = más rápida)'), T('Inquiries accepted for receipts up to', 'Consultas para recibos hasta')], list.map(([, o]) => [o.name, rng((o as any)[key]), h.num((PTFULL.offices as any)[top20.find((c) => OFFICES[c] === o)!][`${key}Rank`]), (o as any)[key]?.inquiry ? h.date((o as any)[key].inquiry) : '–']), T(`USCIS publication of ${h.date(PUBLISHED)}. Processing-time data: ImmigrationTimes.org (CC BY 4.0), from USCIS; selected and reformatted.`, `Publicación de USCIS del ${h.date(PUBLISHED)}. Datos: ImmigrationTimes.org (CC BY 4.0), a partir de USCIS; seleccionados y reformateados.`));
+  html += h.table([T('Field office', 'Oficina'), T('Published range', 'Rango publicado'), T('Rank of 90 (1 = fastest)', 'Puesto de 90 (1 = más rápida)'), T('Inquiries accepted for receipts up to', 'Consultas para recibos hasta')], list.map(([c, o]) => [link(officePage(c), o.name), rng((o as any)[key]), h.num((PTFULL.offices as any)[top20.find((c) => OFFICES[c] === o)!][`${key}Rank`]), (o as any)[key]?.inquiry ? h.date((o as any)[key].inquiry) : '–']), T(`USCIS publication of ${h.date(PUBLISHED)}. Processing-time data: ImmigrationTimes.org (CC BY 4.0), from USCIS; selected and reformatted.`, `Publicación de USCIS del ${h.date(PUBLISHED)}. Datos: ImmigrationTimes.org (CC BY 4.0), a partir de USCIS; seleccionados y reformateados.`));
 }
 if (data.form && data.form !== 'n-400' && data.form !== 'i-485-family') {
   const fileOf: Record<string, string> = { 'i-485-employment': 'i-485' };
@@ -131,11 +135,11 @@ if (data.fees) {
 if (only === 'allfees') {
   const F = h.P.fees;
   const rows: Array<Array<string>> = [
-    ['I-130', h.usd(F.i130.paper), h.usd(F.i130.online)], ['I-485', h.usd(F.i485.paper), h.usd(F.i485.online)], [T('I-485, under 14 with a parent', 'I-485, menor de 14 con un padre'), h.usd(F.i485.under14WithParentPaper), h.usd(F.i485.under14WithParentOnline)],
-    [T('I-765 (general)', 'I-765 (general)'), h.usd(F.i765.paper), h.usd(F.i765.online)], [T('I-765 with an I-485 filed since April 1, 2024', 'I-765 con I-485 presentado desde el 1 de abril de 2024'), h.usd(F.i765.withPendingI485Since2024), h.usd(F.i765.withPendingI485Since2024)],
-    [T('I-131 advance parole', 'I-131 advance parole'), h.usd(F.i131.advanceParolePaper), h.usd(F.i131.advanceParoleOnline)], ['I-140', h.usd(F.i140.paper), h.usd(F.i140.online)], [T('Asylum Program Fee (I-140)', 'Asylum Program Fee (I-140)'), h.usd(F.i140.asylumProgramRegular), h.usd(F.i140.asylumProgramRegular)],
-    ['I-751', h.usd(F.i751.paper), h.usd(F.i751.online)], ['I-90', h.usd(F.i90.paper), h.usd(F.i90.online)], ['I-129F', h.usd(F.i129f.paper), '–'], ['N-400', h.usd(F.n400.paper), h.usd(F.n400.online)], [T('N-400 reduced fee', 'N-400 tarifa reducida'), h.usd(F.n400.reduced), '–'],
-    ['USCIS Immigrant Fee', h.usd(F.immigrantFee.amount), h.usd(F.immigrantFee.amount)], ['I-526E', h.usd(F.i526e.amount), '–'],
+    [link('i-130-fee', 'I-130'), h.usd(F.i130.paper), h.usd(F.i130.online)], [link('i-485-fee', 'I-485'), h.usd(F.i485.paper), h.usd(F.i485.online)], [T('I-485, under 14 with a parent', 'I-485, menor de 14 con un padre'), h.usd(F.i485.under14WithParentPaper), h.usd(F.i485.under14WithParentOnline)],
+    [link('i-765-fee', 'I-765 (general)'), h.usd(F.i765.paper), h.usd(F.i765.online)], [T('I-765 with an I-485 filed since April 1, 2024', 'I-765 con I-485 presentado desde el 1 de abril de 2024'), h.usd(F.i765.withPendingI485Since2024), h.usd(F.i765.withPendingI485Since2024)],
+    [link('i-131-fee', 'I-131 advance parole'), h.usd(F.i131.advanceParolePaper), h.usd(F.i131.advanceParoleOnline)], [link('i-140-fee', 'I-140'), h.usd(F.i140.paper), h.usd(F.i140.online)], [T('Asylum Program Fee (I-140)', 'Asylum Program Fee (I-140)'), h.usd(F.i140.asylumProgramRegular), h.usd(F.i140.asylumProgramRegular)],
+    [link('i-751-fee', 'I-751'), h.usd(F.i751.paper), h.usd(F.i751.online)], [link('i-90-fee', 'I-90'), h.usd(F.i90.paper), h.usd(F.i90.online)], ['I-129F', h.usd(F.i129f.paper), '–'], [link('n-400-fee', 'N-400'), h.usd(F.n400.paper), h.usd(F.n400.online)], [T('N-400 reduced fee', 'N-400 tarifa reducida'), h.usd(F.n400.reduced), '–'],
+    [link('uscis-immigrant-fee', 'USCIS Immigrant Fee'), h.usd(F.immigrantFee.amount), h.usd(F.immigrantFee.amount)], ['I-526E', h.usd(F.i526e.amount), '–'],
     [T('State Department: family immigrant visa', 'Departamento de Estado: visa familiar'), h.usd(F.dosImmigrantFamily.amount), '–'], [T('State Department: employment immigrant visa', 'Departamento de Estado: visa de empleo'), h.usd(F.dosImmigrantEmployment.amount), '–'], [T('State Department: affidavit of support review', 'Departamento de Estado: revisión de la declaración de patrocinio'), h.usd(F.dosAffidavitReview.amount), '–'], [T('State Department: K visa', 'Departamento de Estado: visa K'), h.usd(F.dosK.amount), '–'],
   ];
   html += `<h2>${T('The 2026 fee schedule for green card and citizenship forms', 'Tarifas de 2026 para la green card y la ciudadanía')}</h2>` + h.table([T('Form', 'Formulario'), T('Paper', 'Papel'), T('Online', 'En línea')], rows, T(`USCIS Form G-1055, edition ${h.P.g1055_edition}; State Department fees for visa services.`, `Formulario G-1055 de USCIS, edición del ${h.P.g1055_edition}; tarifas del Departamento de Estado.`), ['l', 'r', 'r']);

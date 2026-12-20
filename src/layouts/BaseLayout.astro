@@ -201,7 +201,7 @@ const otherLocales = altLocales.filter((l) => l !== lang);
         dd.addEventListener('mouseenter', () => { clearTimeout(to); closeAll(); panel?.classList.remove('hidden'); });
         dd.addEventListener('mouseleave', () => { to = setTimeout(() => panel?.classList.add('hidden'), 150); });
         trigger?.addEventListener('click', () => { const h = panel?.classList.contains('hidden'); closeAll(); if (h) panel?.classList.remove('hidden'); }); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+      document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; closeAll(); if (menu && toggle && !menu.classList.contains('hidden')) { menu.classList.add('hidden'); toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); } });
       document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.nav-dropdown')) closeAll(); });
     </script>
     <ConsentBanner lang={lang} />
