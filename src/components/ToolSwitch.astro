@@ -15,6 +15,6 @@ const t = tool as any;
 {tool.kind === 'greencard' && <GreenCardTool client:load lang={lang} cat={t.cat} country={t.country} pd={t.pd} methodHref={methodHref} feesHref={feesHref} />}
 {tool.kind === 'bulletin' && <BulletinCheck client:load lang={lang} month={t.month} pick={t.pick} cat={t.cat} country={t.country} methodHref={methodHref} />}
 {tool.kind === 'ptime' && <TimeChecker client:load lang={lang} kind={t.form} office={t.office} methodHref={methodHref} />}
-{tool.kind === 'fees' && <FeeTool client:load lang={lang} path={t.path} methodHref={methodHref} />}
+{tool.kind === 'fees' && <FeeTool client:load lang={lang} path={t.path} focus={t.focus} methodHref={methodHref} />}
 {tool.kind === 'cspa' && <CspaTool client:load lang={lang} methodHref={methodHref} />}
 {tool.kind === 'n400' && <N400Tool client:load lang={lang} methodHref={methodHref} />}

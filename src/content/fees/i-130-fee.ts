@@ -10,7 +10,7 @@ const threeKids = 3 * F.i130.paper;
 
 export default definePage({
   id: "i-130-fee", group: "fees", order: 606, parent: "fees",
-  tool: {"kind": "fees", "path": "family-consular"},
+  tool: {"kind": "fees", "path": "family-consular", "focus": "I-130"},
   data: {"special": "allfees"},
   related: ["fees", "i-130-processing-time", "consular-processing-cost", "marriage-green-card-cost", "guide-priority-date"],
   sources: ["g1055", "g1055pdf", "feeCalculator", "dosFees", "i130Form", "cfr204_2", "cfr204_1", "vbOct2026"],

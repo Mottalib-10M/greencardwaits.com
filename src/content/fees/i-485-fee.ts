@@ -15,7 +15,7 @@ const familyPermits = 2 * perPersonFull + perKidFull;
 
 export default definePage({
   id: "i-485-fee", group: "fees", order: 605, parent: "fees",
-  tool: {"kind": "fees", "path": "marriage"},
+  tool: {"kind": "fees", "path": "marriage", "focus": "I-485"},
   data: {"special": "allfees"},
   related: ["fees", "marriage-green-card-cost", "i-765-fee", "i-131-fee", "i-485-family-processing-time"],
   sources: ["g1055", "g1055pdf", "feeCalculator", "i485Form", "i765Form", "i131Form", "legalHelp", "cfr245"],

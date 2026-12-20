@@ -12,7 +12,7 @@ const regOn = F.i140.online + F.i140.asylumProgramRegular;
 
 export default definePage({
   id: "i-140-fee", group: "fees", order: 613, parent: "fees",
-  tool: {"kind": "fees", "path": "employment"},
+  tool: {"kind": "fees", "path": "employment", "focus": "I-140"},
   data: {"fees": "employment"},
   related: ["fees", "employment-green-card-cost", "i-140-processing-time", "guide-eb2-to-eb3", "eb-2"],
   sources: ["g1055", "g1055pdf", "feeCalculator", "i140Form"],

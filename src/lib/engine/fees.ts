@@ -102,6 +102,12 @@ export function feeLines(x: FeeInput): FeeLine[] {
   }
 }
 
+/** Part d'un seul formulaire dans un parcours : son montant pour toutes les personnes, et s'il en fait partie. */
+export function formShare(t: { lines: FeeLine[] }, form: string): { included: boolean; amount: number } {
+  const ls = t.lines.filter((l) => l.form === form);
+  return { included: ls.length > 0, amount: ls.reduce((a, l) => a + l.amount * l.count, 0) };
+}
+
 export interface FeeTotal { lines: FeeLine[]; uscis: number; dos: number; total: number }
 export function feeTotal(x: FeeInput): FeeTotal {
   const lines = feeLines(x);

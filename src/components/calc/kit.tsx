@@ -24,6 +24,17 @@ export function span(l: L, months: number): string {
   return tx(l, `${Y(y)} ${M(r)}`, `${Y(y)} y ${M(r)}`);
 }
 
+/** Le seul événement de réussite : une fois par page et par session d'onglet, au premier changement fait par le visiteur.
+ *  Jamais au chargement ni aux valeurs par défaut. Il nomme l'outil, rien d'autre : ni saisie, ni montant, ni parcours. */
+export const done = (tool: string) => {
+  try {
+    const k = `gcw-ok:${location.pathname}`;
+    if (sessionStorage.getItem(k)) return;
+    sessionStorage.setItem(k, '1');
+    (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'calculation_done', { tool });
+  } catch { /* stockage refusé : pas d'événement */ }
+};
+
 export interface Row { label: string; value: string; strong?: boolean; muted?: boolean; sep?: boolean }
 export function Rows({ rows, caption }: { rows: Row[]; caption?: string }) {
   return (
@@ -44,9 +55,10 @@ export function Rows({ rows, caption }: { rows: Row[]; caption?: string }) {
 export function Steps({ lang, steps }: { lang: L; steps: string[] }) {
   if (!steps.length) return null;
   return (
-    <details className="mt-4 rounded-lg border border-navy-200 bg-white p-3 text-sm">
-      <summary className="cursor-pointer font-semibold text-navy-900">{tx(lang, 'How this was calculated', 'Cómo se calculó')}</summary>
-      <ol className="calc-steps mt-2 list-decimal pl-5 text-navy-800">{steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
+    <details className="mt-4 rounded-lg border border-navy-200 bg-white px-3 text-sm">
+      {/* 12 px au-dessus et au-dessous : la zone cliquable fait 45 px de haut au lieu de 21. */}
+      <summary className="cursor-pointer py-3 font-semibold text-navy-900">{tx(lang, 'How this was calculated', 'Cómo se calculó')}</summary>
+      <ol className="calc-steps list-decimal pb-3 pl-5 text-navy-800">{steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
     </details>
   );
 }

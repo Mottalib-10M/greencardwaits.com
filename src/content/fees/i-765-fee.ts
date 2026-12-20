@@ -10,7 +10,7 @@ const fiveRenewals = 5 * F.i765.withPendingI485Since2024;
 
 export default definePage({
   id: "i-765-fee", group: "fees", order: 607, parent: "fees",
-  tool: {"kind": "fees", "path": "marriage"},
+  tool: {"kind": "fees", "path": "marriage", "focus": "I-765"},
   data: {"special": "allfees"},
   related: ["fees", "i-765-processing-time", "i-485-fee", "i-131-fee", "guide-portability"],
   sources: ["g1055", "g1055pdf", "feeCalculator", "i765Form"],

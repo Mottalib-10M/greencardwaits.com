@@ -18,7 +18,7 @@ export type ToolSpec =
   | { kind: 'greencard'; cat?: Cat; country?: Country; pd?: string }
   | { kind: 'bulletin'; month: string; pick?: boolean; cat?: Exclude<Cat, 'IR'>; country?: Country }
   | { kind: 'ptime'; form?: string; subtype?: string; office?: string }
-  | { kind: 'fees'; path: Path; ead?: boolean; advanceParole?: boolean }
+  | { kind: 'fees'; path: Path; ead?: boolean; advanceParole?: boolean; /** Formulaire dont la page porte le nom : son montant passe en tête, le budget du parcours en second. */ focus?: string }
   | { kind: 'cspa' }
   | { kind: 'n400' };
 

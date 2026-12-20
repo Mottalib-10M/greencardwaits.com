@@ -1,10 +1,10 @@
 /** Calculateur de frais : parcours et options → total ligne par ligne (G-1055, édition 11/30/26, et frais de visa). */
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import SelectField from '../ui/SelectField';
 import NumberField from '../ui/NumberField';
 import Toggle from '../ui/Toggle';
-import { Rows, Head, Steps, Actions, Disclaimer, box, frame, layout, tx, fm, type L, type Row } from './kit';
-import { feeTotal, DEFAULT_FEES, type Path } from '../../lib/engine/fees';
+import { Rows, Head, Steps, Actions, Disclaimer, done, box, frame, layout, tx, fm, type L, type Row } from './kit';
+import { feeTotal, formShare, DEFAULT_FEES, type Path } from '../../lib/engine/fees';
 import P from '../../data/params-2026.json';
 
 const PATHS: Path[] = ['marriage', 'family-consular', 'employment', 'employment-consular', 'k1', 'n400', 'i751', 'i90'];
@@ -14,7 +14,7 @@ const PATH_LABEL: Record<L, Record<Path, string>> = {
 };
 const yn = (l: L) => [{ value: '1', label: tx(l, 'Yes', 'Sí') }, { value: '0', label: 'No' }];
 
-export default function FeeTool({ lang = 'en', path: p0 = 'marriage', methodHref }: { lang?: L; path?: Path; methodHref?: string }) {
+export default function FeeTool({ lang = 'en', path: p0 = 'marriage', focus, methodHref }: { lang?: L; path?: Path; focus?: string; methodHref?: string }) {
   const f = fm(lang);
   const [path, setPath] = useState<Path>(p0);
   const [online, setOnline] = useState('0');
@@ -24,6 +24,8 @@ export default function FeeTool({ lang = 'en', path: p0 = 'marriage', methodHref
   const [ap, setAp] = useState('1');
   const [reduced, setReduced] = useState('0');
   const [small, setSmall] = useState('0');
+  const first = useRef(true);
+  useEffect(() => { if (first.current) { first.current = false; return; } done('fees'); }, [path, online, adults, kids, ead, ap, reduced, small]);
   const aos = path === 'marriage' || path === 'employment' || path === 'k1';
   const consular = path === 'family-consular' || path === 'employment-consular' || path === 'k1';
   const x = { ...DEFAULT_FEES, path, online: online === '1' && reduced !== '1', extraAdults: adults, kidsUnder14: kids, ead: aos && ead === '1', advanceParole: aos && ap === '1', reducedN400: reduced === '1', smallEmployer: small === '1', consularApplicants: 1 + (consular ? adults + kids : 0) };
@@ -31,7 +33,16 @@ export default function FeeTool({ lang = 'en', path: p0 = 'marriage', methodHref
   const rows: Row[] = t.lines.map((l) => ({ label: `${l.form} · ${l.label[lang]}${l.count > 1 ? ` × ${l.count}` : ''}`, value: f.usd(l.amount * l.count), muted: l.amount === 0 }));
   rows.push({ label: tx(lang, 'Paid to USCIS', 'Pagado a USCIS'), value: f.usd(t.uscis), sep: true });
   if (t.dos) rows.push({ label: tx(lang, 'Paid to the State Department', 'Pagado al Departamento de Estado'), value: f.usd(t.dos) });
-  rows.push({ label: tx(lang, 'Total government fees', 'Total de tarifas del gobierno'), value: f.usd(t.total), strong: true });
+  // Page d'un seul formulaire (focus) : son montant en tête, le budget du parcours en second, nommé comme tel.
+  // Si le parcours choisi ne contient pas ce formulaire, la tête le dit au lieu de laisser croire que le total est son prix.
+  const whole = path.endsWith('-consular') ? tx(lang, 'Full consular process estimate', 'Estimación del proceso consular completo') : tx(lang, 'Full process estimate', 'Estimación del proceso completo');
+  const name = focus === 'USCIS' ? 'USCIS Immigrant Fee' : tx(lang, `Form ${focus}`, `Formulario ${focus}`);
+  const share = focus ? formShare(t, focus) : null;
+  rows.push({ label: focus ? tx(lang, `${whole}, all forms`, `${whole}, todos los formularios`) : tx(lang, 'Total government fees', 'Total de tarifas del gobierno'), value: f.usd(t.total), strong: true });
+  const edition = tx(lang, `Edition ${P.g1055_edition} of the USCIS fee schedule`, `Edición del ${P.g1055_edition} de la tabla de USCIS`);
+  const head = !share ? { label: PATH_LABEL[lang][path], value: f.usd(t.total), sub: edition }
+    : share.included ? { label: tx(lang, `${name} in this estimate`, `${name} en esta estimación`), value: f.usd(share.amount), sub: edition }
+    : { label: whole, value: f.usd(t.total), sub: tx(lang, `${name} is not part of this estimate.`, `${name} no forma parte de esta estimación.`) };
   const steps = [
     tx(lang, `Amounts from USCIS Form G-1055, edition ${P.g1055_edition}, and the State Department fee page, read on ${f.date(P.retrieved_at)}.`, `Montos del formulario G-1055 de USCIS, edición del ${P.g1055_edition}, y de la página de tarifas del Departamento de Estado, leídos el ${f.date(P.retrieved_at)}.`),
     tx(lang, 'Not counted because no agency sets them: the civil surgeon’s medical exam, translations, photos and any lawyer.', 'No se cuentan porque ninguna agencia los fija: el examen del médico autorizado, traducciones, fotos y abogado.'),
@@ -61,10 +72,10 @@ export default function FeeTool({ lang = 'en', path: p0 = 'marriage', methodHref
           )}
         </form>
         <div aria-live="polite" data-resultat className={box}>
-          <Head label={PATH_LABEL[lang][path]} value={f.usd(t.total)} sub={tx(lang, `Edition ${P.g1055_edition} of the USCIS fee schedule`, `Edición del ${P.g1055_edition} de la tabla de USCIS`)} />
+          <Head label={head.label} value={head.value} sub={head.sub} />
           <Rows rows={rows} />
           <Steps lang={lang} steps={steps} />
-          <Actions lang={lang} text={() => `${PATH_LABEL[lang][path]}: ${f.usd(t.total)}`} />
+          <Actions lang={lang} text={() => `${head.label}: ${head.value}`} />
         </div>
       </div>
       {/* Avertissement sous les deux colonnes, sur toute la largeur : dans la colonne du résultat il faisait un long texte de 398 px à côté d'un vide. */}

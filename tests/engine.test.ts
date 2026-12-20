@@ -5,7 +5,7 @@
 import { describe, it, expect } from 'vitest';
 import { forecastAt, kmQuantiles, passages, actualWait, bucketFor, isReliable, CURRENT, isoToDays, monthStart, addMonths, type Val } from '../src/lib/engine/forecast';
 import { evaluate, cellAt, filingChart, moveDays, distinctShare, backtestCells, LATEST, MONTHS } from '../src/lib/engine/cases';
-import { feeTotal, DEFAULT_FEES } from '../src/lib/engine/fees';
+import { feeTotal, formShare, DEFAULT_FEES } from '../src/lib/engine/fees';
 import { cspa, n400, checkTime, ageOn } from '../src/lib/engine/rules';
 import BT from '../src/data/backtest.json';
 import P from '../src/data/params-2026.json';
@@ -175,6 +175,16 @@ describe('frais G-1055 (édition 11/30/26) et Département d’État', () => {
   it('enfant de moins de 14 ans avec un parent : 950 $ (papier)', () => {
     const t = feeTotal({ ...DEFAULT_FEES, ead: false, advanceParole: false, kidsUnder14: 1 });
     expect(t.total).toBe(675 + 1440 + 950);
+  });
+  it('part du seul I-131 : 630 $ seul, 580 $ en ligne, 3 × 630 avec un conjoint et un enfant, absent hors ajustement', () => {
+    expect(formShare(feeTotal(DEFAULT_FEES), 'I-131')).toEqual({ included: true, amount: 630 });
+    expect(formShare(feeTotal({ ...DEFAULT_FEES, online: true }), 'I-131').amount).toBe(580);
+    expect(formShare(feeTotal({ ...DEFAULT_FEES, extraAdults: 1, kidsUnder14: 1 }), 'I-131').amount).toBe(1890);
+    expect(formShare(feeTotal({ ...DEFAULT_FEES, advanceParole: false }), 'I-131')).toEqual({ included: false, amount: 0 });
+    // Voie consulaire : aucune ligne I-131, le total 1 355 $ n'est pas le prix du formulaire.
+    expect(formShare(feeTotal({ ...DEFAULT_FEES, path: 'family-consular' }), 'I-131').included).toBe(false);
+    expect(formShare(feeTotal({ ...DEFAULT_FEES, path: 'family-consular' }), 'I-130').amount).toBe(675);
+    expect(formShare(feeTotal({ ...DEFAULT_FEES, path: 'employment' }), 'I-140').amount).toBe(1315);
   });
   it('procédure consulaire familiale, un demandeur : 675 + 325 + 120 + 235', () => {
     const t = feeTotal({ ...DEFAULT_FEES, path: 'family-consular' });

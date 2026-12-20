@@ -12,7 +12,7 @@ const share = Math.round((F.immigrantFee.amount / fam.total) * 100);
 
 export default definePage({
   id: "uscis-immigrant-fee", group: "fees", order: 612, parent: "fees",
-  tool: {"kind": "fees", "path": "family-consular"},
+  tool: {"kind": "fees", "path": "family-consular", "focus": "USCIS"},
   data: {"fees": "family-consular"},
   related: ["fees", "consular-processing-cost", "k-1-visa-cost", "guide-aos-vs-consular", "employment-green-card-cost"],
   sources: ["g1055", "g1055pdf", "feeCalculator", "dosFees", "immigrantFee", "consular", "avoidScams"],
