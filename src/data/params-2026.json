@@ -117,8 +117,12 @@
     "month": "2026-12",
     "family": "DFF",
     "employment": "DFF",
-    "next": null,
-    "reviewed": "2026-12-10",
+    "next": {
+      "month": "2027-01",
+      "family": "DFF",
+      "employment": "DFF"
+    },
+    "reviewed": "2026-12-23",
     "_src": "aosCharts"
   },
   "sources": {
@@ -499,6 +503,10 @@
       "employment": "DFF"
     },
     "2026-12": {
+      "family": "DFF",
+      "employment": "DFF"
+    },
+    "2027-01": {
       "family": "DFF",
       "employment": "DFF"
     }
