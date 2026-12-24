@@ -114,14 +114,10 @@
     "_src": "n400Residence"
   },
   "aosChart": {
-    "month": "2026-12",
+    "month": "2027-01",
     "family": "DFF",
     "employment": "DFF",
-    "next": {
-      "month": "2027-01",
-      "family": "DFF",
-      "employment": "DFF"
-    },
+    "next": null,
     "reviewed": "2026-12-23",
     "_src": "aosCharts"
   },
